@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="572.4pt" height="435.744pt" viewBox="0 0 572.4 435.744" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:c2pa="http://c2pa.org/manifest">
+ <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTphNzEzZDQ2My00NzYwLTRmNGEtYTJjYy0wYzA0OTU0ZGYxMDIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCHVp/5qpTZ03pQdoU+TN/IAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjNTViMWM2YS00Y2FhLTRlYTQtODVkZS0xYzMyNzU2Nzg0ODZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo8v8DAQvMlhXOaGS9jPIk5gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg0Z2RaNpf2MTkJAdwrvODzPZ1S0AwMrmcwBHK8YXviRukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAMbf2rFVkpmHv4g0Krho4QAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIOLaF7+lDzej4g00odod71NmVMneseZQhfu4YkOxb3zQZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQF9Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmE3MTNkNDYzLTQ3NjAtNGY0YS1hMmNjLTBjMDQ5NTRkZjEwMi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmIyMjdiYTMyLTdiZDQtNDdmNS1hMjNjLTRjNzUyZGYxY2UzOXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDRnZFo2l/YxOQkB3Cu84PM9nVLQDAyuZzAEcrxhe+JG6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggcyWk61yuIc7+aDSFQsLd9FSTaGDZlPUE33XEXQrAL0miY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggGAQlebIMWEQEmI5iIT62g/ykEI0WQj613+KOq1Ytnt10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHhhxB5sh2yyj+X7sdyfz4UpqOAhNaTqsyTjRUJOVoVXRY+Od5fq/rJ2TNhmu/jiWsOVT+1HF+74IZiCBWgYjRA=</c2pa:manifest>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T21:23:52.198908</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 435.744 
+L 572.4 435.744 
+L 572.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 22.266 120.852 
+L 550.134 120.852 
+Q 556.83 120.852 556.83 114.1992 
+L 556.83 19.3968 
+Q 556.83 12.744 550.134 12.744 
+L 22.266 12.744 
+Q 15.57 12.744 15.57 19.3968 
+L 15.57 114.1992 
+Q 15.57 120.852 22.266 120.852 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #f3f2ee; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #8a8984; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 22.266 281.628 
+L 550.134 281.628 
+Q 556.83 281.628 556.83 274.9752 
+L 556.83 135.8208 
+Q 556.83 129.168 550.134 129.168 
+L 22.266 129.168 
+Q 15.57 129.168 15.57 135.8208 
+L 15.57 274.9752 
+Q 15.57 281.628 22.266 281.628 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #eaf2fc; stroke: #2a78d6; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 22.266 409.14 
+L 550.134 409.14 
+Q 556.83 409.14 556.83 402.4872 
+L 556.83 296.5968 
+Q 556.83 289.944 550.134 289.944 
+L 22.266 289.944 
+Q 15.57 289.944 15.57 296.5968 
+L 15.57 402.4872 
+Q 15.57 409.14 22.266 409.14 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #f7f7f5; stroke-dasharray: 1.2,1.98; stroke-dashoffset: 0; stroke: #8a8984; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #52514e" x="25.056" y="31.050516" transform="rotate(-0 25.056 31.050516)">B · MCU (nRF52840) — firmware by collaborators from my specification</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #52514e" x="25.056" y="147.474516" transform="rotate(-0 25.056 147.474516)">A · ANALOG HARDWARE · 1.8 V — designed by me</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #52514e" x="25.056" y="308.250516" transform="rotate(-0 25.056 308.250516)">C · HOST SIGNAL PROCESSING — software by collaborators from my DSP specification</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 36.774 109.764 
+L 161.766 109.764 
+Q 166.23 109.764 166.23 105.3288 
+L 166.23 53.2152 
+Q 166.23 48.78 161.766 48.78 
+L 36.774 48.78 
+Q 32.31 48.78 32.31 53.2152 
+L 32.31 105.3288 
+Q 32.31 109.764 36.774 109.764 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #ffffff; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0b0b0b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 262.764 109.764 
+L 398.916 109.764 
+Q 403.38 109.764 403.38 105.3288 
+L 403.38 53.2152 
+Q 403.38 48.78 398.916 48.78 
+L 262.764 48.78 
+Q 258.3 48.78 258.3 53.2152 
+L 258.3 105.3288 
+Q 258.3 109.764 262.764 109.764 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #ffffff; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0b0b0b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 432.954 109.764 
+L 541.206 109.764 
+Q 545.67 109.764 545.67 105.3288 
+L 545.67 53.2152 
+Q 545.67 48.78 541.206 48.78 
+L 432.954 48.78 
+Q 428.49 48.78 428.49 53.2152 
+L 428.49 105.3288 
+Q 428.49 109.764 432.954 109.764 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #ffffff; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0b0b0b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 36.774 256.68 
+L 142.236 256.68 
+Q 146.7 256.68 146.7 252.2448 
+L 146.7 175.1832 
+Q 146.7 170.748 142.236 170.748 
+L 36.774 170.748 
+Q 32.31 170.748 32.31 175.1832 
+L 32.31 252.2448 
+Q 32.31 256.68 36.774 256.68 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #ffffff; stroke: #2a78d6; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 176.274 256.68 
+L 284.526 256.68 
+Q 288.99 256.68 288.99 252.2448 
+L 288.99 175.1832 
+Q 288.99 170.748 284.526 170.748 
+L 176.274 170.748 
+Q 171.81 170.748 171.81 175.1832 
+L 171.81 252.2448 
+Q 171.81 256.68 176.274 256.68 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #ffffff; stroke: #2a78d6; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 318.564 256.68 
+L 384.966 256.68 
+Q 389.43 256.68 389.43 252.2448 
+L 389.43 175.1832 
+Q 389.43 170.748 384.966 170.748 
+L 318.564 170.748 
+Q 314.1 170.748 314.1 175.1832 
+L 314.1 252.2448 
+Q 314.1 256.68 318.564 256.68 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #ffffff; stroke: #2a78d6; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 419.004 256.68 
+L 507.726 256.68 
+Q 512.19 256.68 512.19 252.2448 
+L 512.19 175.1832 
+Q 512.19 170.748 507.726 170.748 
+L 419.004 170.748 
+Q 414.54 170.748 414.54 175.1832 
+L 414.54 252.2448 
+Q 414.54 256.68 419.004 256.68 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #ffffff; stroke: #2a78d6; stroke-width: 2.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #52514e" x="530.604" y="148.572" transform="rotate(-0 530.604 148.572)">BLE</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 435.744 395.28 
+L 541.206 395.28 
+Q 545.67 395.28 545.67 390.8448 
+L 545.67 330.4152 
+Q 545.67 325.98 541.206 325.98 
+L 435.744 325.98 
+Q 431.28 325.98 431.28 330.4152 
+L 431.28 390.8448 
+Q 431.28 395.28 435.744 395.28 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #ffffff; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #0b0b0b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 310.194 395.28 
+L 410.076 395.28 
+Q 414.54 395.28 414.54 390.8448 
+L 414.54 330.4152 
+Q 414.54 325.98 410.076 325.98 
+L 310.194 325.98 
+Q 305.73 325.98 305.73 330.4152 
+L 305.73 390.8448 
+Q 305.73 395.28 310.194 395.28 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #ffffff; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #0b0b0b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 204.174 395.28 
+L 284.526 395.28 
+Q 288.99 395.28 288.99 390.8448 
+L 288.99 330.4152 
+Q 288.99 325.98 284.526 325.98 
+L 204.174 325.98 
+Q 199.71 325.98 199.71 330.4152 
+L 199.71 390.8448 
+Q 199.71 395.28 204.174 395.28 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #ffffff; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #0b0b0b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 117.684 395.28 
+L 178.506 395.28 
+Q 182.97 395.28 182.97 390.8448 
+L 182.97 330.4152 
+Q 182.97 325.98 178.506 325.98 
+L 117.684 325.98 
+Q 113.22 325.98 113.22 330.4152 
+L 113.22 390.8448 
+Q 113.22 395.28 117.684 395.28 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #ffffff; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #0b0b0b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 31.194 395.28 
+L 92.016 395.28 
+Q 96.48 395.28 96.48 390.8448 
+L 96.48 330.4152 
+Q 96.48 325.98 92.016 325.98 
+L 31.194 325.98 
+Q 26.73 325.98 26.73 330.4152 
+L 26.73 390.8448 
+Q 26.73 395.28 31.194 395.28 
+z
+" clip-path="url(#p43fb5858bb)" style="fill: #ffffff; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #0b0b0b; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_5">
+    <text style="font-style: italic; font-size: 8px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #8a8984" x="556.83" y="421.87155" transform="rotate(-0 556.83 421.87155)">Analog architecture and DSP specification: Htet Htet Paing.  Firmware and host implementation: collaborators.</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #0b0b0b" x="99.27" y="71.632669" transform="rotate(-0 99.27 71.632669)">PWM sine</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(48.668203 89.199112)">8-bit · 62.5 kHz carrier</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(40.942969 99.577237)">lookup table via EasyDMA</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #0b0b0b" x="330.84" y="71.632669" transform="rotate(-0 330.84 71.632669)">2-channel ADC</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(290.565 88.202081)">V_HCP and V_skin</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(268.640859 99.577237)">sampled on the same timer</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #0b0b0b" x="487.08" y="71.632259" transform="rotate(-0 487.08 71.632259)">BLE stream</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(458.656875 88.327237)">raw samples</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(439.898906 99.919659)">(no DSP on the MCU)</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #0b0b0b" transform="translate(61.323164 211.066031)">4th-order</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #0b0b0b" transform="translate(53.304609 224.191031)">Butterworth</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(37.671813 237.46118)">~500 Hz LPF · 0.9 ± 0.45 V</text>
+    <text style="font-size: 7.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(52.033438 246.583258)">20 Hz design target</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #0b0b0b" transform="translate(174.110977 211.066031)">Enhanced Howland</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #0b0b0b" transform="translate(187.006289 223.888336)">current source</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #52514e" x="230.4" y="245.592" transform="rotate(-0 230.4 245.592)">0.5 µA target</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #0b0b0b" transform="translate(334.000313 210.973336)">Sense</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #0b0b0b" transform="translate(328.861055 224.191031)">resistor</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #52514e" x="351.765" y="245.592" transform="rotate(-0 351.765 245.592)">36 kΩ</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #0b0b0b" transform="translate(428.411484 210.653414)">Electrodes /</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #0b0b0b" transform="translate(450.657539 224.191031)">load</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.475" y="351.576539" transform="rotate(-0 488.475 351.576539)">Current</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(443.516484 371.368469)">I = (V_HCP − V_skin)</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(473.045391 382.733234)">/ 36 kΩ</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #0b0b0b" x="360.135" y="351.576949" transform="rotate(-0 360.135 351.576949)">I/Q demodulation</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(339.590406 372.321187)">of V and I</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(312.981469 383.071187)">LUT-locked references</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #0b0b0b" x="244.35" y="351.576539" transform="rotate(-0 244.35 351.576539)">~2 Hz LPF</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(221.156203 371.488062)">→ complex</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(229.316797 383.071187)">V and I</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #0b0b0b" x="148.095" y="351.576539" transform="rotate(-0 148.095 351.576539)">Z = V / I</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #52514e" x="148.095" y="377.512187" transform="rotate(-0 148.095 377.512187)">Y = 1 / Z</text>
+   </g>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #0b0b0b" x="61.605" y="351.446656" transform="rotate(-0 61.605 351.446656)">G = Re(Y)</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(34.009078 372.321187)">conductance</text>
+    <text style="font-size: 8.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; fill: #52514e" transform="translate(52.783953 382.233359)">(µS)</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 403.38 79.272 
+Q 415.935 79.272 426.812949 79.272 
+" style="fill: none; stroke: #0b0b0b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 421.612949 76.672 
+L 426.812949 79.272 
+L 421.612949 81.872 
+z
+" style="fill: #0b0b0b; stroke: #0b0b0b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 99.27 109.764 
+Q 94.3875 140.256 89.770158 169.092044 
+" style="fill: none; stroke: #0b0b0b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 93.159625 164.368537 
+L 89.770158 169.092044 
+L 88.025034 163.546366 
+z
+" style="fill: #0b0b0b; stroke: #0b0b0b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 146.7 213.714 
+Q 159.255 213.714 169.350325 213.714 
+" style="fill: none; stroke: #2a78d6; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 164.150325 211.114 
+L 169.350325 213.714 
+L 164.150325 216.314 
+z
+" style="fill: #2a78d6; stroke: #2a78d6; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 288.99 213.714 
+Q 301.545 213.714 311.640325 213.714 
+" style="fill: none; stroke: #2a78d6; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 306.440325 211.114 
+L 311.640325 213.714 
+L 306.440325 216.314 
+z
+" style="fill: #2a78d6; stroke: #2a78d6; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 389.43 213.714 
+Q 401.985 213.714 412.080325 213.714 
+" style="fill: none; stroke: #2a78d6; stroke-width: 2.2; stroke-linecap: round"/>
+    <path d="M 406.880325 211.114 
+L 412.080325 213.714 
+L 406.880325 216.314 
+z
+" style="fill: #2a78d6; stroke: #2a78d6; stroke-width: 2.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 301.266 213.714 
+Q 301.266 161.739 301.266 111.329248 
+" style="fill: none; stroke: #0b0b0b; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 298.666 116.529248 
+L 301.266 111.329248 
+L 303.866 116.529248 
+z
+" style="fill: #0b0b0b; stroke: #0b0b0b; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 401.706 213.714 
+Q 388.593 161.739 375.862905 111.28169 
+" style="fill: none; stroke: #0b0b0b; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 374.613971 116.959733 
+L 375.862905 111.28169 
+L 379.655978 115.687663 
+z
+" style="fill: #0b0b0b; stroke: #0b0b0b; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 534.51 109.764 
+Q 534.51 215.1 534.51 318.870752 
+" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0b0b0b; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 537.11 313.670752 
+L 534.51 318.870752 
+L 531.91 313.670752 
+z
+" style="fill: #0b0b0b; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #0b0b0b; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 431.28 360.63 
+Q 422.91 360.63 416.217051 360.63 
+" style="fill: none; stroke: #0b0b0b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 421.417051 363.23 
+L 416.217051 360.63 
+L 421.417051 358.03 
+z
+" style="fill: #0b0b0b; stroke: #0b0b0b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 305.73 360.63 
+Q 297.36 360.63 290.667051 360.63 
+" style="fill: none; stroke: #0b0b0b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 295.867051 363.23 
+L 290.667051 360.63 
+L 295.867051 358.03 
+z
+" style="fill: #0b0b0b; stroke: #0b0b0b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 199.71 360.63 
+Q 191.34 360.63 184.647051 360.63 
+" style="fill: none; stroke: #0b0b0b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 189.847051 363.23 
+L 184.647051 360.63 
+L 189.847051 358.03 
+z
+" style="fill: #0b0b0b; stroke: #0b0b0b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 113.22 360.63 
+Q 104.85 360.63 98.157051 360.63 
+" style="fill: none; stroke: #0b0b0b; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 103.357051 363.23 
+L 98.157051 360.63 
+L 103.357051 358.03 
+z
+" style="fill: #0b0b0b; stroke: #0b0b0b; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: end; fill: #0b0b0b" x="297.36" y="156.888" transform="rotate(-0 297.36 156.888)">V_HCP</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: start; fill: #0b0b0b" x="395.01" y="156.888" transform="rotate(-0 395.01 156.888)">V_skin</text>
+   </g>
+   <g id="line2d_1">
+    <defs>
+     <path id="mf680e3c612" d="M 0 2 
+C 0.530406 2 1.03916 1.789267 1.414214 1.414214 
+C 1.789267 1.03916 2 0.530406 2 0 
+C 2 -0.530406 1.789267 -1.03916 1.414214 -1.414214 
+C 1.03916 -1.789267 0.530406 -2 0 -2 
+C -0.530406 -2 -1.03916 -1.789267 -1.414214 -1.414214 
+C -1.789267 -1.03916 -2 -0.530406 -2 0 
+C -2 0.530406 -1.789267 1.03916 -1.414214 1.414214 
+C -1.03916 1.789267 -0.530406 2 0 2 
+z
+" style="stroke: #0b0b0b"/>
+    </defs>
+    <g clip-path="url(#p43fb5858bb)">
+     <use xlink:href="#mf680e3c612" x="301.266" y="213.714" style="fill: #0b0b0b; stroke: #0b0b0b"/>
+     <use xlink:href="#mf680e3c612" x="401.706" y="213.714" style="fill: #0b0b0b; stroke: #0b0b0b"/>
+    </g>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif; text-anchor: middle; fill: #2a78d6" x="286.2" y="273.88312" transform="rotate(-0 286.2 273.88312)">Excitation current is MEASURED from the voltage across the sense resistor, not assumed</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p43fb5858bb">
+   <rect x="7.2" y="7.2" width="558" height="421.344"/>
+  </clipPath>
+ </defs>
+</svg>

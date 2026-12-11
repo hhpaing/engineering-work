@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Wearable EDA Analog Front End · Htet Htet Paing</title>
+<meta name="description" content="A 1.8 V analog front end for skin-conductance measurement: design evolution in LTspice, PCB fabrication and bench validation against calibrated resistors.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="site-name" href="../index.html">Htet Htet Paing</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+
+  <header class="project-head">
+    <p class="eyebrow">Project · Built &amp; bench-validated</p>
+    <h1>Wearable EDA Analog Front End</h1>
+    <p class="lede">I designed a 1.8 V analog front end that measures skin conductance. It drives a 0.5 µA low-frequency AC current (20 Hz design target) through the electrodes and measures both the resulting voltage and the actual current. I took it from LTspice through in-house prototypes to professionally manufactured boards, and on the bench its readings were within 0.44 % of DMM-measured reference resistors on average.</p>
+  </header>
+
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Analog/mixed-signal design, PCB, bring-up, testing</dd></div>
+    <div><dt>Supply</dt><dd>1.8 V</dd></div>
+    <div><dt>Excitation</dt><dd>0.5 µA, low-frequency AC (20 Hz design target)</dd></div>
+    <div><dt>Validation <span class="label">Measured</span></dt><dd>0.44 % mean conductance error (0.48–50 µS) · R² ≥ 0.9999</dd></div>
+  </dl>
+
+  <h2>The engineering problem</h2>
+  <p>Electrodermal activity (EDA) shows up as small changes in skin conductance. To measure it, you push a known current through two electrodes and work out the conductance from the voltage that results.</p>
+  <p>The constraints:</p>
+  <ul>
+    <li><strong>Wide load range.</strong> Skin resistance runs from about 150 Ω (wet) to about 1 MΩ (dry).</li>
+    <li><strong>Everything at 1.8 V.</strong> One 1.8 V supply, and an ADC that reads 0–1.8 V. Any stage that swings negative or into a rail loses data.</li>
+    <li><strong>No DC through the electrodes.</strong> DC causes polarization and drift.</li>
+    <li><strong>A known current.</strong> Any error in the current goes straight into the conductance.</li>
+    <li><strong>A simple MCU.</strong> It only generates, samples and streams; no signal processing on the device.</li>
+  </ul>
+
+  <h2>How the architecture evolved</h2>
+  <p>I went through five design iterations in LTspice. Each change came from a specific simulated or physical failure.</p>
+
+  <figure>
+    <a class="frame" href="../assets/img/eda_topology_evolution.svg"><img src="../assets/img/eda_topology_evolution.svg" width="719" height="625" loading="lazy" alt="Five-step diagram of the front-end topology evolution: reference divider, DC Howland source, rejected transimpedance amplifier, AC enhanced Howland source, and the final design with two-channel current sensing, each with the reason for the change."></a>
+    <figcaption>An adapted reference divider produced negative outputs at low resistance. A DC Howland source fixed the current but kept DC polarization and drift. A transimpedance alternative went nonlinear above ~100 kΩ in simulation and was rejected. The final design uses AC excitation with an enhanced Howland source and measures the actual current on a second channel.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <p><strong>The first version</strong> adapted a commercial GSR reference circuit to 1.8 V. In simulation its output fell to −300 mV at 1 kΩ, which the ADC can't read. Its current also varied from 0.45 µA to 300 µA with the load.</p>
+  <p><strong>A DC Howland current pump</strong> held 0.501 µA from 5 kΩ to 2 MΩ. A transimpedance amplifier I tried alongside it was nonlinear above 100 kΩ, so I dropped it. The Howland still pushed DC through the electrodes, so I moved to AC excitation (20 Hz design target) with an enhanced Howland pump, whose buffer op-amp also let me replace MΩ resistors with lower values.</p>
+  <p><strong>The last change mattered most.</strong> Rather than trust the current source, I added a 36 kΩ sense resistor and a second ADC channel, so the actual current is measured continuously. In simulation, reconstructing impedance from the measured current gave about 0.6 % relative error. The closed-form alternative, which relies on the commanded current, showed a consistent positive offset.</p>
+  <p>None of these topologies are new. The work was choosing between them under a 1.8 V budget, and using simulation to show why each one failed before committing to hardware.</p>
+
+  <h2>Final measurement architecture</h2>
+  <p>In plain terms, the board makes a clean low-frequency sine wave, turns it into a tiny constant current, and records two voltages. The host software turns those into conductance.</p>
+
+  <figure>
+    <a class="frame" href="../assets/img/eda_signal_chain.svg"><img src="../assets/img/eda_signal_chain.svg" width="763" height="581" loading="lazy" alt="Block diagram in three lanes. Analog hardware at 1.8 V: 4th-order Butterworth filter, enhanced Howland current source, 36 kΩ sense resistor and electrodes. MCU: PWM sine and two-channel ADC sampling, streamed over BLE. Host: current calculation, I/Q demodulation, and Z = V/I, G = Re(1/Z)."></a>
+    <figcaption>The measurement chain at 1.8 V. A PWM sine from the MCU is filtered into a low-frequency excitation (20 Hz design target). An enhanced Howland source drives 0.5 µA through a 36 kΩ sense resistor into the electrodes, and both sides of the resistor are sampled, so the current is measured rather than assumed. The host computes Z = V/I and G = Re(1/Z). Analog architecture and DSP specification: mine. Firmware and host implementation: collaborators.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <p><strong>Excitation without a DAC.</strong> The nRF52840 has no DAC, so a sine lookup table is streamed to its PWM peripheral. That gives 8-bit resolution on a 62.5 kHz carrier. A 4th-order Butterworth at about 500 Hz removes the carrier. The resulting sine (0.9 V offset, 0.45 V amplitude) keeps the op-amps away from the 1.8 V rails. The excitation frequency is set by the firmware, which collaborators implemented and maintain; 20 Hz is my design target.</p>
+  <p><strong>Constant current.</strong> The enhanced Howland pump holds the current at 0.5 µA whatever the load. At that level, op-amp offset turns directly into current error, so I chose a zero-drift op-amp (OPA2333).</p>
+  <p><strong>Two measurements.</strong> The ADC samples the voltage above the sense resistor (V<sub>HCP</sub>) and at the electrode (V<sub>skin</sub>) on the same timer. The current is (V<sub>HCP</sub> − V<sub>skin</sub>) / 36 kΩ.</p>
+  <p><strong>Processing on the host.</strong> The host picks out the part of each signal at exactly the excitation frequency: it I/Q-demodulates voltage and current against references from the PWM's own lookup table, so they stay phase-locked to the excitation. After a ~2 Hz low-pass filter it computes Z = V/I and G = Re(1/Z).</p>
+
+  <h2>From prototype to hardware</h2>
+  <ol>
+    <li><strong>In-house prototypes.</strong> I made rigid prototype PCBs on the lab's LPKF laser, after developing laser settings for a new substrate and a solder-paste stencil process.</li>
+    <li><strong>Manufacture.</strong> After several layout revisions of a hand-worn and a chest board, I generated the Gerbers, and the final boards were manufactured by PCBWay. (The chest board also carries an existing lab ECG design, unchanged.)</li>
+    <li><strong>Assembly and bring-up.</strong> I assembled the boards and brought them up with a checklist that ties each failed check to the part to rework.</li>
+  </ol>
+  <p>Two late fixes stand out. <strong>I removed the boost converter.</strong> Boosted signals could exceed the ADC range and it added noise, so all analog stages now run from 1.8 V. <strong>The wireless charger</strong> (designed by others) blinked its charge LED instead of charging. I measured its resonance at 13.59 MHz and retuned it to 13.69 MHz with one capacitor change, after which it was stable.</p>
+
+  <figure class="portrait md">
+    <a class="frame" href="../assets/img/eda_chest_boards_photo.webp"><img src="../assets/img/eda_chest_boards_photo.webp" width="565" height="877" loading="lazy" alt="Photograph of two final flexible chest boards on a white surface: an assembled board connected by red and black wires to a small lithium-polymer battery, resting on a clear acrylic sheet, and below it an unpopulated board of the same design. Both show the top side, with round electrode pads on flexible arms and a square charging coil."></a>
+    <figcaption>Final chest boards, manufactured by PCBWay from my Gerber files. Top: an assembled board with its battery, which I assembled and brought up. Bottom: an unpopulated board. Both show the top side; the EDA front end is on the underside (rendered below). Photograph lightly corrected for exposure and colour only.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <figure class="portrait md">
+    <a class="frame" href="../assets/img/eda_chest_v7_frontend_detail.png"><img src="../assets/img/eda_chest_v7_frontend_detail.png" width="1200" height="1647" loading="lazy" alt="Close-up of the EDA front-end area on the bottom side of the chest board, rendered from the board file: two OPA2333 op-amps, a resistor network, the filter and sense passives, and their routing."></a>
+    <figcaption>Final EDA front-end PCB implementation on the chest-board platform: PCB layout render, bottom side viewed from below. Render colors are illustrative. The EDA circuitry shown here is my design; the ECG block elsewhere on the board is an existing lab design. <a href="../assets/img/eda_chest_v7_frontend_routing.png">View the routing on both copper layers</a>.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <h2>Validation</h2>
+  <p>The question was simple: does the reported conductance match a known conductance? In the validation recordings, the excitation frequency measured from the raw ADC data was 10.000 Hz, so every expected value below is calculated at 10 Hz.</p>
+  <p><strong>Resistor sweep.</strong> Each resistor replaced the electrodes. I recorded twelve DMM-measured resistors from 9.9 kΩ to 2.06 MΩ once each for about two minutes, excluding the first and last 10 s, and re-checked the results against the raw recordings. From 20 kΩ to 2 MΩ (0.48–50 µS) the mean absolute error was 0.44 % and the worst point 1.12 %, with R² ≥ 0.9999. At 10 kΩ (101 µS) the error was −0.60 %, but single-reading noise rose to 2.8 %. A 5 MΩ resistor clipped the ADC, so 2 MΩ is the highest resistance confirmed.</p>
+  <figure class="portrait md">
+    <a class="frame" href="../assets/img/eda_bench_expected_vs_measured.png"><img src="../assets/img/eda_bench_expected_vs_measured.png" width="1300" height="1000" loading="lazy" alt="Log–log plot of measured against expected conductance for twelve resistors from about 0.5 to 100 µS. All points lie on the linear fit y = 1.0038x − 0.0011, with R² = 0.99993."></a>
+    <figcaption><span class="label">Measured</span> Expected vs. measured conductance for twelve DMM-measured resistors (0.48–101 µS), one recording each, on log–log axes. The linear fit (y = 1.0038x − 0.0011, R² = 0.99993) covers 20&nbsp;kΩ – 2&nbsp;MΩ. Resistor accuracy does not equal accuracy on skin.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <p><strong>Phase calibration.</strong> I computed phase directly from the raw signals and found a 0.367° phase mismatch between the two ADC channels. Its effect grows with load resistance, so uncorrected phase on pure resistors fell from −0.42° at 10 kΩ to −20.3° at 2 MΩ. Fitting the channel mismatch and the sense resistance (36.14 kΩ) on the same sweep brought every resistor within ±0.30° of 0°. Because the correction was fitted on these recordings, it shows that the error is systematic and removable, not an independent accuracy test.</p>
+
+  <figure>
+    <a class="frame" href="../assets/img/eda_bench_resistor_phase.svg"><img src="../assets/img/eda_bench_resistor_phase.svg" width="608" height="546" loading="lazy" alt="Two-panel plot against expected conductance from 0.5 to 100 µS. Top: conductance error for twelve resistors, all within about ±1.1 % from 20 kΩ to 2 MΩ, with a noisier point at 10 kΩ. Bottom: phase on pure resistors before channel calibration, falling to about −20° at 2 MΩ, and after calibration, flat within ±0.3°."></a>
+    <figcaption><span class="label">Measured</span> Resistor sweep at 10 Hz excitation: twelve DMM-measured resistors, one recording each (error bars: SD of single readings). Top: conductance error. Bottom: phase from the raw signals before and after the two-channel calibration, which was fitted on this sweep. Resistor accuracy does not equal accuracy on skin.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <p><strong>RC phantoms.</strong> I recorded four Randles-cell networks once each. These are resistor–capacitor loads in the topology commonly used to model an electrode–skin interface, with expected phase from −7° to −79° at 10 Hz. Measured phase was within 1.7° of expected, and conductance within −3.8 % to +5.8 %. The meter's capacitor readings were unstable, so the expected values use nominal capacitors; a ±10 % capacitor tolerance alone moves the expected phase by up to about ±2°. These results therefore bound the accuracy on reactive loads rather than pin it down. The largest conductance errors occur near −75°, where a 1° phase error alone changes conductance by about 6.5 %.</p>
+
+  <figure>
+    <a class="frame" href="../assets/img/eda_bench_rc_phantoms.svg"><img src="../assets/img/eda_bench_rc_phantoms.svg" width="626" height="331" loading="lazy" alt="Two-panel plot for four RC phantom cells with expected phase of −7°, −76°, −25° and −79°. Left: phase error of −0.01°, +1.09°, −1.33° and +1.66°. Right: conductance error of +0.5 %, +3.9 %, −3.8 % and +5.8 %. Hatched bars show the expected range if the capacitors are ±10 %."></a>
+    <figcaption><span class="label">Measured</span> Four RC (Randles-cell) phantoms at 10 Hz, one recording each: phase and conductance error against values calculated with nominal capacitors. Hatched bars show how far the expected value moves if both capacitors are ±10 %.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <p class="limit">These are bench tests on known resistive and RC loads, not accuracy on skin, which adds electrode impedance, polarization and drift. The simulated ~0.6 % reconstruction error and the measured 0.44 % are different quantities, so I don't treat them as a match.</p>
+
+  <h2>What I learned</h2>
+  <p><strong>Measure the quantity you divide by.</strong> Conductance is only as good as the current behind it. Sampling the current on its own channel, instead of trusting the commanded value, made the current a measurement rather than an assumption.</p>
+  <p><strong>The supply rail decides the architecture.</strong> At 1.8 V, a negative output, an oversized excitation or a boosted signal each costs ADC range. Removing the boost converter and cutting the excitation amplitude were architecture decisions, not tweaks.</p>
+  <p><strong>Simulation is cheapest when it rejects things.</strong> The divider and the TIA were ruled out in LTspice before any board was cut. That meant PCB iterations went into layout and fabrication, not topology mistakes.</p>
+
+  <section class="contrib" aria-labelledby="contrib-heading">
+    <h2 id="contrib-heading">My contribution</h2>
+    <h3>I owned</h3>
+    <ul>
+      <li>analog architecture and topology evaluation, and the LTspice work;</li>
+      <li>component selection;</li>
+      <li>the DSP and system specification;</li>
+      <li>schematic and PCB design;</li>
+      <li>laser-prototyping and stencil processes, and Gerber generation;</li>
+      <li>assembly and bring-up;</li>
+      <li>bench validation and its analysis.</li>
+    </ul>
+    <h3>Collaborators</h3>
+    <ul>
+      <li>implemented the firmware and the host software from my specification;</li>
+      <li>designed the wireless-charging circuit, which I integrated and tuned.</li>
+    </ul>
+    <h3>Existing work</h3>
+    <ul>
+      <li>The ECG circuitry on the chest board is an existing lab design, reused unchanged.</li>
+      <li>The circuit topologies are established; the starting points were a commercial GSR reference circuit, a TI Howland application note and AC-EDA literature.</li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Projects">
+    <a href="../index.html#projects"><span>Back to</span><strong>All projects</strong></a>
+    <a href="bioz-integration.html"><span>Next project</span><strong>Bioimpedance Integration &amp; Characterization →</strong></a>
+  </nav>
+
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>© 2026 Htet Htet Paing</span>
+    <a href="mailto:htet.htet.paing@vanderbilt.edu">htet.htet.paing@vanderbilt.edu</a>
+  </div>
+</footer>
+<script src="../assets/js/figure-zoom.js" defer></script>
+</body>
+</html>

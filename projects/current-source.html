@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Precision Bipolar Current Source · Htet Htet Paing</title>
+<meta name="description" content="Simulation-stage adaptation of a published enhanced Howland current source to ±5 mA into 5 kΩ from a single 30 V rail, with op-amp selection and a compliance budget.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="site-name" href="../index.html">Htet Htet Paing</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+
+  <header class="project-head">
+    <p class="eyebrow">Project · Simulation stage · no hardware built</p>
+    <h1>Precision Bipolar Current Source</h1>
+    <p class="lede">I adapted a published three-op-amp enhanced Howland current source to deliver ±5 mA into loads up to 5 kΩ from a single 30 V rail, and selected the OPA4188 to recover the output headroom that requirement needs. This is simulation-stage work: checked in LTspice with a vendor op-amp model, with no hardware built or measured.</p>
+  </header>
+
+  <dl class="facts">
+    <div><dt>Role</dt><dd>Circuit adaptation, derivation, simulation, component selection</dd></div>
+    <div><dt>Target</dt><dd>±5 mA</dd></div>
+    <div><dt>Load</dt><dd>up to 5 kΩ</dd></div>
+    <div><dt>Supply</dt><dd>30 V</dd></div>
+    <div><dt>Status</dt><dd>Simulation stage</dd></div>
+  </dl>
+
+  <h2>Starting from a published architecture</h2>
+  <p>The circuit is a bidirectional current source for a stimulation research module: a DAC voltage sets the current, independent of the load. The three-op-amp enhanced Howland architecture is adapted from Liu et al., <cite>HardwareX</cite> (2025). I did not invent the topology. The reference used LT1013 op-amps and ±4 mA into 0–5 kΩ.</p>
+
+  <figure>
+    <a class="frame" href="../assets/img/cs_enhanced_howland_topology.svg"><img src="../assets/img/cs_enhanced_howland_topology.svg" width="918" height="561" loading="lazy" alt="Simplified schematic of the three-op-amp enhanced Howland current source: U1 sets the current through R0, U3 buffers the load voltage back into the loop, and U2 mirrors the lower electrode about the 15 V midpoint of a single 30 V rail."></a>
+    <figcaption>U1 sets the current through R0, U3 feeds back the load voltage, and U2 mirrors the lower electrode about 15 V, so one rail drives current both ways. Topology adapted from Liu et al., <cite>HardwareX</cite> (2025). Circuit derivation, scaling and component selection: Htet Htet Paing.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <p>I started by deriving each stage with ideal op-amps, including how U2 turns a single supply into a differential load drive. The result is:</p>
+  <p class="equation">I = (V<sub>DAC</sub> − V<sub>ref</sub>) / (k · R0)</p>
+  <p>I retargeted the design from ±4 mA to ±5 mA and rescaled it for a 0–2.5 V DAC: k = 5, R0 = 50 Ω, Vref = 1.25 V. That gives 4 mA/V, so 0 V commands −5 mA and 2.5 V commands +5 mA. These are calculated values, and they hold only while every op-amp stays inside its output swing.</p>
+
+  <h2>Choosing the op-amp</h2>
+  <p>That condition is where the reference's op-amp became a problem.</p>
+
+  <figure>
+    <a class="frame" href="../assets/img/cs_opamp_tradeoff.svg"><img src="../assets/img/cs_opamp_tradeoff.svg" width="882" height="611" loading="lazy" alt="Comparison table of LT1013 and OPA4188: input offset, calculated offset-induced current error, output headroom, gain-bandwidth and package, with a labelled earlier LT1013 simulation result of 4.741 mA for a 5.000 mA command."></a>
+    <figcaption>Datasheet-level values from the design report, plus one calculated row. The simulation panel is an earlier LT1013 variant under different conditions, not a like-for-like comparison.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Offset.</strong> Offset appears as a current error of roughly Vos / R0. From datasheet offsets I calculated 1.5 µA (LT1013) vs 0.25 µA (OPA4188), at the earlier R0 = 100 Ω scaling.</li>
+    <li><strong>Headroom.</strong> The bigger issue: the LT1013 needs about 3 V between output and rail, the OPA4188 about 0.1–0.3 V.</li>
+    <li><strong>Package.</strong> The OPA4188 is a zero-drift quad, so all three stages share one package, rated to 36 V.</li>
+  </ul>
+  <p>An earlier simulation showed why this mattered. In an LT1013 variant (26 V supply, R0 = 36 Ω), a 5.000 mA command into 5 kΩ delivered only 4.741 mA, with the output nodes near the rails. The supply and scaling differ from the current design, so this is not an A/B comparison; it showed that a correct circuit stops working once an output reaches its swing limit.</p>
+  <p>I selected the OPA4188 to reduce offset error and recover output-swing headroom.</p>
+
+  <h2>Compliance and headroom</h2>
+
+  <figure>
+    <a class="frame" href="../assets/img/cs_compliance_headroom.svg"><img src="../assets/img/cs_compliance_headroom.svg" width="852" height="581" loading="lazy" alt="Left: calculated supply budgets against the 30 V rail, about 28.5 V with the LT1013 and 25.8 V with the OPA4188. Right: simulated load-node voltages at 5 kΩ, 27.50 V and 2.50 V at −5 mA, sitting symmetrically about the 15 V midpoint."></a>
+    <figcaption><span class="label">Calculation</span> <span class="label">Simulation</span> Calculated supply budget for each op-amp against the 30 V rail (left), and simulated load-node voltages at 5 kΩ (right): at −5 mA they sat about 2.5 V from each rail.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <p>At full scale, 5 mA × 5 kΩ = 25 V across the load alone, leaving 5 V of a 30 V rail for everything else. An op-amp output can't reach its supply rail; it stops some distance short. So those 5 V must cover the drop across R0 plus that gap at each output.</p>
+  <p>With the LT1013 the budget was 25 + 0.5 + 3 ≈ 28.5 V (the original calculation was a co-author's). With the OPA4188 I re-budgeted it to about 25.8 V. The 30 V rail is an electrical compliance budget, not a safety specification.</p>
+
+  <h2>Simulating the selected design</h2>
+
+  <figure>
+    <a class="frame" href="../assets/img/cs_commanded_vs_simulated_5k_opax188.svg"><img src="../assets/img/cs_commanded_vs_simulated_5k_opax188.svg" width="576" height="643" loading="lazy" alt="Plot of simulated against commanded current from −5 to +5 mA at a 5 kΩ load: eight operating points on the ideal line, with a lower panel showing every error below 0.01 %."></a>
+    <figcaption><span class="label">Simulation</span> LTspice, TI OPAx188 macromodel, 30 V, 5 kΩ load: simulated vs commanded current at eight operating points. Simulation, not measured hardware.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <p>At the maximum intended load, with TI's OPAx188 macromodel standing in for each OPA4188 channel, the largest tracking error across eight operating points (−5.00 to +5.00 mA) was 0.0070 %. A +5.000 mA command gave +4.99969 mA.</p>
+  <p class="limit">This verifies those discrete simulated points only. It is not hardware performance, and it doesn't locate the compliance boundary above 5 kΩ, because I never swept the load past 5 kΩ.</p>
+
+  <h2>Current status</h2>
+  <p class="limit"><strong>Simulation stage. No current-source hardware has been built, powered or measured.</strong> Protection is not finalized, and no safety claims are made.</p>
+  <p>A labmate is implementing the KiCad PCB, and the layout is theirs. I review and advise on the schematic, placement, routing, resistor-network matching, grounding and ERC/DRC.</p>
+
+  <h2>What I learned</h2>
+  <p><strong>Compliance is a system constraint.</strong> The current equation says nothing about whether 25 V fits on the rail; the supply budget does.</p>
+  <p><strong>Non-idealities decide whether a correct circuit works.</strong> The earlier LT1013 variant was right on paper and still fell short, because its outputs ran out of swing.</p>
+  <p><strong>Adapting a published circuit means re-checking its assumptions.</strong> Moving from ±4 to ±5 mA needed new scaling, a new op-amp and a new supply budget.</p>
+
+  <section class="contrib" aria-labelledby="contrib-heading">
+    <h2 id="contrib-heading">My contribution</h2>
+    <h3>My work</h3>
+    <p>Reference review, topology adaptation and derivation, scaling, op-amp selection and supply re-budget, LTspice simulation, PCB review and advice.</p>
+    <h3>Published</h3>
+    <p>The enhanced Howland topology and reference architecture (Liu et al., <cite>HardwareX</cite>, 2025, building on earlier composite-amplifier Howland work).</p>
+    <h3>Collaborative</h3>
+    <p>The original supply-voltage calculation in the first report was a co-author's.</p>
+    <h3>Other person</h3>
+    <p>The KiCad PCB implementation.</p>
+  </section>
+
+  <nav class="pager" aria-label="Projects">
+    <a href="bioz-integration.html"><span>Previous project</span><strong>← Bioimpedance Integration &amp; Characterization</strong></a>
+    <a href="maze-solver.html"><span>Next project</span><strong>Line Maze Solver →</strong></a>
+  </nav>
+
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>© 2026 Htet Htet Paing</span>
+    <a href="mailto:htet.htet.paing@vanderbilt.edu">htet.htet.paing@vanderbilt.edu</a>
+  </div>
+</footer>
+<script src="../assets/js/figure-zoom.js" defer></script>
+</body>
+</html>

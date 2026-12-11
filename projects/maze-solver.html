@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Line Maze Solver · Htet Htet Paing</title>
+<meta name="description" content="ECE 3218L course project: my embedded C implementation for a Pololu 3pi+ robot that explores a line maze, reduces dead ends from its saved path and replays the shortened route.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="site-name" href="../index.html">Htet Htet Paing</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+
+  <header class="project-head">
+    <p class="eyebrow">Project · ECE 3218L course project</p>
+    <h1>Line Maze Solver</h1>
+    <p class="status">Embedded C control on a Pololu 3pi+ robot</p>
+    <p class="lede">I programmed a Pololu 3pi+ 32U4 robot in embedded C to explore a line maze, record its decisions, reduce dead-end paths and replay the shortened route on a second run. This was an ECE 3218L course project; the implementation described here is mine.</p>
+  </header>
+
+  <dl class="facts">
+    <div><dt>Platform</dt><dd>Pololu 3pi+ 32U4</dd></div>
+    <div><dt>MCU</dt><dd>ATmega32U4 · 16 MHz</dd></div>
+    <div><dt>Language / toolchain</dt><dd>Embedded C · AVR-GCC / Microchip Studio</dd></div>
+    <div><dt>Sensors</dt><dd>Five IR line sensors</dd></div>
+    <div><dt>Control loop</dt><dd>3 ms</dd></div>
+    <div><dt>Result</dt><dd>Run 2 completed the shortened route without entering dead ends</dd></div>
+  </dl>
+
+  <figure class="portrait">
+    <a class="frame" href="../assets/img/maze_solver_robot_at_start.webp"><img src="../assets/img/maze_solver_robot_at_start.webp" width="464" height="599" alt="Pololu 3pi+ robot positioned at the START of the black-line maze used for the ECE 3218L project."></a>
+    <figcaption>Pololu 3pi+ 32U4 at the START of the physical line maze during Lab 10 testing. The robot is the course-provided platform; the code running on it is my implementation.</figcaption>
+  </figure>
+
+  <h2>Turning sensor readings into motion</h2>
+  <p>The program works directly with the ATmega32U4's timers and ports. Timer3 times each IR sensor's response and fixes every control loop at 3 ms; Timer1 generates the motor PWM.</p>
+  <p>During calibration, the robot spins over the line and records each sensor's minimum and maximum. Readings are scaled to that range and thresholded into a 5-bit pattern. The centre sensors steer, using the table-based line follower from an earlier lab; the outer two detect branches.</p>
+
+  <figure>
+    <a class="frame" href="../assets/img/maze_solver_embedded_control.svg"><img src="../assets/img/maze_solver_embedded_control.svg" width="686" height="455" loading="lazy" alt="Block diagram of the embedded control loop. Provided Pololu hardware on the left: five IR line sensors, DC motors and DRV8838 motor drivers. Inside the ATmega32U4 at 16 MHz: Timer3 times each sensor's discharge in 0.5 microsecond ticks, calibration turns the readings into a 5-bit line pattern, control logic handles line following, junctions and turns, and signed motor commands drive Timer1 PWM at about 490 Hz plus direction pins to the motor drivers. Timer3 also sets the fixed 3 ms control loop. The robot's movement produces new sensor readings."></a>
+    <figcaption>Embedded control path on the provided Pololu platform. Timer3 times the five reflectance sensors and the 3 ms control loop; calibrated sensor patterns drive the control logic, which commands motor direction and Timer1-generated ~490 Hz PWM (8-bit phase-correct, prescaler 64) through the robot's DRV8838 motor drivers. Motor drivers, motors and sensors: provided hardware. Firmware, peripheral configuration and control logic: mine.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <h2>Making junctions reliable</h2>
+  <p>A junction is ambiguous at first sight: a straight-or-right junction gives the same pattern as a plain right turn. My junction routine:</p>
+  <ul>
+    <li>confirms a branch only after an outer sensor stays dark for two loops (6 ms);</li>
+    <li>drives across the junction, collecting every left or right branch it sees, until both outer sensors are clear;</li>
+    <li>moves forward a little further so the wheels sit on the cross line, then stops;</li>
+    <li>takes 12 readings and calls the straight path open only if most of them see the line.</li>
+  </ul>
+  <p>Turns use the sensors, not a fixed time: the robot spins off the old line, keeps spinning until the centre sensor finds the next one, brakes, and creeps back if it slid past. If no line appears within 1.8 s, it stops with an error code.</p>
+
+  <h2>Explore, reduce, replay</h2>
+
+  <figure>
+    <a class="frame" href="../assets/img/maze_solver_two_run_flow.svg"><img src="../assets/img/maze_solver_two_run_flow.svg" width="763" height="803" loading="lazy" alt="Flow diagram of the two runs. After calibrating the five IR sensors, Run 1 follows the line, detects junctions, dead ends or the END, finds the open paths, chooses by the left-hand rule, saves and reduces L, S, R or U, and turns to the next line. At the END it stores the shortened path S L S R L L S S S S. The robot is returned to START; Run 2 follows the line, reads the next stored decision at each decision point, checks that the direction is open, and turns, reaching the END without entering dead ends."></a>
+    <figcaption>Run 1 explores and stores a shortened path; Run 2 replays it.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <p><strong>Run 1.</strong> At each junction with more than one exit, the robot applies the course's left-hand rule and saves the choice as L, S or R; a dead end is saved as U.</p>
+  <p>I implemented the course's path-reduction idea with angles: S = 0°, R = 90°, U = 180°, L = 270°. Whenever the second-to-last decision is a U, the three decisions are replaced by one: the sum of their angles mod 360° (L-U-L → S). This repeats while new reducible groups appear. At the END dot, the stored path was <strong>SLSRLLSSSS</strong>.</p>
+  <p><strong>Run 2.</strong> Back at START, the robot reads the next stored decision at each decision point, checks that the direction is open, and turns; any mismatch stops it with an error code. Run 2 reached the END without entering any dead ends.</p>
+
+  <h2>Debugging the physical robot</h2>
+  <p>At a straight-ahead speed of 45, the robot overshot and missed turns. I reduced it to 30 so the sensors had time to confirm each branch.</p>
+  <p>Two smaller aids: a motors-off test mode that shows the live sensor pattern on the OLED while the robot is slid over the maze by hand, and reading Button B only while the OLED, which shares its pin, is idle.</p>
+
+  <h2>Result and what I learned</h2>
+  <p>Run 2 completed the shortened route without entering dead ends. The maze-solving logic only worked once the underlying sensor interpretation, junction timing and turning were reliable.</p>
+
+  <section class="contrib" aria-labelledby="contrib-heading">
+    <h2 id="contrib-heading">Attribution</h2>
+    <ul>
+      <li><strong>Provided platform:</strong> Pololu 3pi+ 32U4 robot hardware (motors, drivers, IR sensors, OLED) and the lab maze.</li>
+      <li><strong>Course-provided:</strong> the maze task, the left-hand rule and the path-reduction concept.</li>
+      <li><strong>Earlier labs (7–9):</strong> the motor, sensor, calibration and line-following foundations.</li>
+      <li><strong>Mine:</strong> the Lab 10 implementation described on this page.</li>
+    </ul>
+  </section>
+
+  <nav class="pager" aria-label="Projects">
+    <a href="current-source.html"><span>Previous project</span><strong>← Precision Bipolar Current Source</strong></a>
+    <a href="eda-front-end.html"><span>Next project</span><strong>Wearable EDA Analog Front End →</strong></a>
+  </nav>
+
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>© 2026 Htet Htet Paing</span>
+    <a href="mailto:htet.htet.paing@vanderbilt.edu">htet.htet.paing@vanderbilt.edu</a>
+  </div>
+</footer>
+<script src="../assets/js/figure-zoom.js" defer></script>
+</body>
+</html>

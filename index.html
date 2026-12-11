@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Htet Htet Paing · Analog &amp; Mixed-Signal Hardware</title>
+<meta name="description" content="Engineering portfolio of Htet Htet Paing, Electrical and Computer Engineering at Vanderbilt: analog and mixed-signal front ends for biomedical sensing, PCB implementation and bench validation.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="site-name" href="index.html">Htet Htet Paing</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+  <section class="hero" aria-labelledby="hero-name">
+    <p class="eyebrow">Electrical &amp; Computer Engineering · Vanderbilt University · B.E. expected 2028</p>
+    <h1 class="name" id="hero-name">Htet Htet Paing</h1>
+    <p class="tagline">Analog, mixed-signal and embedded hardware — from circuit design and PCB implementation to bench validation.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#projects">Projects ↓</a>
+      <!-- General engineering resume only; never link a job-specific resume. -->
+      <a class="btn" href="assets/resume/Htet_Htet_Paing_Resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+  </section>
+
+  <section class="section" id="projects" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Selected projects</h2>
+    <ul class="cards">
+      <li>
+        <a class="card" href="projects/eda-front-end.html">
+          <div class="card-media"><img src="assets/img/eda_chest_v7_full_ownership_render_compact.png" width="900" height="991" loading="lazy" alt="PCB layout render of the final chest board, top and bottom sides, labelled: EDA analog front end, designed by me; ECG circuitry, existing lab design; wireless charging, existing design, integrated and tuned by me."></div>
+          <div class="card-body">
+            <h3 class="card-title">Wearable EDA Analog Front End</h3>
+            <p class="card-status">Built &amp; bench-validated</p>
+            <ul class="tags" aria-label="Skills"><li>Analog</li><li>PCB Design</li><li>LTspice</li><li>Hardware Validation</li></ul>
+            <p class="card-line">1.8 V front end · <span class="label">Measured</span> 0.44&nbsp;% mean error on reference resistors across 0.48–50&nbsp;µS</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="projects/bioz-integration.html">
+          <div class="card-media"><img src="assets/img/bioz_v2_pcb_render.png" width="900" height="1593" loading="lazy" alt="Top-view PCB layout render of the BioZ v2 ECG wearable board with serpentine electrode arms and circular electrode pads."></div>
+          <div class="card-body">
+            <h3 class="card-title">Bioimpedance Integration</h3>
+            <p class="card-status pending">Fabricated &amp; brought up · BioZ testing pending</p>
+            <ul class="tags" aria-label="Skills"><li>PCB Design</li><li>MAX30001</li><li>Hardware Bring-up</li><li>MATLAB</li></ul>
+            <p class="card-line">Added BioZ sensing to an existing ECG wearable without changing the board outline.</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="projects/current-source.html">
+          <div class="card-media"><img src="assets/img/cs_enhanced_howland_topology.svg" width="918" height="561" loading="lazy" alt="Simplified schematic of the three-op-amp enhanced Howland current source driving a load from a single 30 V rail."></div>
+          <div class="card-body">
+            <h3 class="card-title">Precision Bipolar Current Source</h3>
+            <p class="card-status sim">Simulation</p>
+            <ul class="tags" aria-label="Skills"><li>Analog</li><li>LTspice</li><li>Op-Amps</li><li>Compliance Analysis</li></ul>
+            <p class="card-line">±5&nbsp;mA into 5&nbsp;kΩ · &lt;&nbsp;0.01&nbsp;% simulated command-tracking error</p>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="projects/maze-solver.html">
+          <div class="card-media"><img src="assets/img/maze_solver_robot_at_start.webp" width="464" height="599" loading="lazy" alt="Pololu 3pi+ robot positioned at the START of the black-line maze used for the ECE 3218L project."></div>
+          <div class="card-body">
+            <h3 class="card-title">Line Maze Solver</h3>
+            <p class="card-status">Course project · Embedded C</p>
+            <ul class="tags" aria-label="Skills"><li>Embedded C</li><li>ATmega32U4</li><li>PWM</li><li>Sensor Control</li></ul>
+            <p class="card-line">3&nbsp;ms control loop · five IR sensors · reduced-path replay completed</p>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-heading">
+    <h2 id="about-heading">About</h2>
+    <p class="measure">I'm an Electrical and Computer Engineering student at Vanderbilt and an undergraduate researcher in the Symbio-X Lab, where I build wearable biomedical hardware. Working on current excitation, impedance measurement and headroom at the board level is drawing me toward analog and mixed-signal IC design.</p>
+  </section>
+
+  <section class="section skills" id="skills" aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Skills</h2>
+    <dl>
+      <div><dt>Analog / mixed-signal</dt><dd>Op-amp circuits (Howland current sources, instrumentation amplifiers, Sallen-Key and Butterworth filters), AC excitation, single-supply headroom budgeting, I/Q impedance measurement (specification)</dd></div>
+      <div><dt>PCB / hardware</dt><dd>KiCad, Eagle, Fusion Electronics; LPKF laser prototyping and solder stencils; SMT assembly, rework and bring-up</dd></div>
+      <div><dt>Simulation / test</dt><dd>LTspice (transient, DC and parametric sweeps); oscilloscope, DMM, function generator; calibration against measured reference resistors</dd></div>
+      <div><dt>Embedded / interfaces</dt><dd>ATmega32U4, embedded C, timer/PWM motor control, nRF52840, SPI, SWD</dd></div>
+      <div><dt>Analysis</dt><dd>Python (NumPy, pandas, Matplotlib), MATLAB, C++, Java</dd></div>
+    </dl>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <p class="measure">Interested in analog/mixed-signal hardware, biomedical electronics and embedded systems opportunities.</p>
+    <p><strong>Email:</strong> <a href="mailto:htet.htet.paing@vanderbilt.edu">htet.htet.paing@vanderbilt.edu</a></p>
+    <p><strong>Resume:</strong> <a href="assets/resume/Htet_Htet_Paing_Resume.pdf">Resume (PDF)</a></p>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>© 2026 Htet Htet Paing</span>
+    <a href="mailto:htet.htet.paing@vanderbilt.edu">htet.htet.paing@vanderbilt.edu</a>
+  </div>
+</footer>
+</body>
+</html>

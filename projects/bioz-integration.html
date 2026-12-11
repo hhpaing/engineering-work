@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>Bioimpedance Integration &amp; Characterization · Htet Htet Paing</title>
+<meta name="description" content="Adding MAX30001 bioimpedance (BioZ) to an existing ECG wearable without changing its outline, and characterizing electrode geometry on the evaluation kit.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="site-name" href="../index.html">Htet Htet Paing</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="prose">
+
+  <header class="project-head">
+    <p class="eyebrow">Project · Fabricated &amp; brought up · BioZ untested on board</p>
+    <h1>Bioimpedance Integration &amp; Characterization</h1>
+    <p class="lede">I added bioimpedance (BioZ) measurement, the impedance between electrodes measured with a tiny AC current, to an existing supervisor-designed MAX30001 ECG wearable without changing its board outline. Before committing the layout, I characterized electrode geometry on the MAX30001 evaluation kit, then rebuilt that analysis when I found it overstated some results. The revised board is fabricated, assembled and brought up, but BioZ has not yet been tested on it.</p>
+  </header>
+
+  <dl class="facts">
+    <div><dt>Role</dt><dd>BioZ integration, PCB modification, experimental characterization</dd></div>
+    <div><dt>Platform</dt><dd>MAX30001</dd></div>
+    <div><dt>Hardware status</dt><dd>Fabricated, assembled and brought up</dd></div>
+    <div><dt>BioZ status</dt><dd>Custom-board BioZ not yet tested</dd></div>
+  </dl>
+
+  <h2>Starting from an existing platform</h2>
+  <p>The starting point was a lab wearable designed by my supervisor. Its MAX30001 was wired for ECG only, with the BioZ inputs unconnected and no drive path. The board architecture, ECG front end, outline and ~78 mm sense spacing all came from that design.</p>
+  <p>My job was to add BioZ to it.</p>
+
+  <figure>
+    <a class="frame" href="../assets/img/bioz_before_after_schematic.svg"><img src="../assets/img/bioz_before_after_schematic.svg" width="1030" height="531" loading="lazy" alt="Two-panel partial schematic of the MAX30001. Before: BIP and BIN unconnected, no drive path. After: BIP and BIN connected through 200 Ω resistors to the existing ECG electrodes with 10 pF and 47 pF filter capacitors, and DRVP and DRVN driving new electrodes through 47 nF capacitors."></a>
+    <figcaption>Left, the existing platform, with the BioZ pins unconnected. Right, the BioZ sense network and 47 nF drive path I added, sharing the ECG sense electrodes per the MAX30001 application circuit. Existing ECG platform: supervisor-designed. BioZ integration and PCB modifications: Htet Htet Paing.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Sense path.</strong> I connected the BioZ inputs (BIP/BIN) to the existing ECG electrode nets, so ECG and BioZ share one electrode pair, as in the MAX30001 application circuit.</li>
+    <li><strong>Drive path.</strong> DRVP and DRVN each go through a DC-blocking capacitor to a new drive electrode, which I placed and routed.</li>
+    <li><strong>Footprint.</strong> The addition is four new 0201 passives plus one repurposed footprint, and the board outline didn't change. I also rerouted the ECG traces on the flexible electrode arms as serpentines.</li>
+  </ul>
+  <p>The circuit itself follows the application note. The real work was fitting it into someone else's board without disturbing what already worked.</p>
+
+  <h2>Characterizing electrode geometry</h2>
+  <p>BioZ uses four electrodes. Two drive electrodes inject a small AC current, and two sense electrodes measure the resulting voltage. Before placing new drive electrodes, I wanted to know how much their position relative to the sense pair mattered, and whether a compact layout would be enough.</p>
+  <p>I tested this on the MAX30001 evaluation kit, not on my board.</p>
+
+  <figure>
+    <a class="frame" href="../assets/img/bioz_electrode_geometry.svg"><img src="../assets/img/bioz_electrode_geometry.svg" width="802" height="492" loading="lazy" alt="Plan-view electrode geometry. Panel A, evaluation kit: sense electrodes 80 mm apart with drive electrodes 20 mm away at 45° or 90° to the sense axis. Panel B, custom v2 layout: sense test points 78.11 mm apart with drive points about 20 mm away, perpendicular."></a>
+    <figcaption>(A) Evaluation-kit geometry: sense electrodes 80 mm apart, drive electrodes 20 mm from each sense electrode, offset diagonally (45°) or perpendicular (90°). (B) Custom v2 layout: sense test points 78.11 mm apart, drive points ~20 mm perpendicular. Kit measurements characterize geometry; they are not validation data from the custom PCB.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <p>I varied drive–sense angle (45° vs 90°), drive–sense distance (20 vs 40 mm) and sense spacing (50–110 mm). Each condition got three one-minute recordings, with fresh electrodes every time.</p>
+  <p>Before choosing what to average, I looked at every full time series. The output settles in under a second, but the baseline drifts slowly throughout. So I applied one fixed 20–40 s window to every recording, checked that other windows changed no conclusion, and reported the drift instead of hiding it.</p>
+
+  <h2>What the measurements showed</h2>
+
+  <figure>
+    <a class="frame" href="../assets/img/bioz_angle_characterization_evk.svg"><img src="../assets/img/bioz_angle_characterization_evk.svg" width="732" height="453" loading="lazy" alt="Two-panel plot from the evaluation kit. Panel a: baseline impedance per recording, three recordings near 612 to 636 Ω at 45° and three near 527 to 534 Ω at 90°, with mean and standard deviation. Panel b: within-recording standard deviation, 1.70 to 2.31 Ω at 45° and 0.62 to 0.71 Ω at 90°."></a>
+    <figcaption><span class="label">Evaluation kit</span> Evaluation kit (not the custom board), three independent recordings per angle. (a) Baseline impedance per recording, with mean ± SD. (b) Variability within each recording, which is a different quantity from the spread in (a).<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <p><strong>Angle had the largest effect of the variables I tested.</strong></p>
+  <ul>
+    <li>The baseline was 624.54 ± 11.92 Ω at 45° and 530.63 ± 3.55 Ω at 90° (mean ± SD across n = 3 recordings).</li>
+    <li>The lowest 45° recording sat 78.6 Ω above the highest 90° recording.</li>
+    <li>The gap held in every analysis window.</li>
+  </ul>
+  <p><strong>Within a single recording, 90° was steadier.</strong> The SD inside each recording was 1.70–2.31 Ω at 45° and 0.62–0.71 Ω at 90°, which is 2.4–3.7× lower. That is a different quantity from the spread between recordings, so I report the two separately.</p>
+  <p><strong>Distance mattered much less.</strong> At 90°, moving the drive electrodes from 20 to 40 mm changed the baseline by about 1 %.</p>
+  <p><strong>Spacing had no single best value.</strong> The 80–110 mm spacings formed a higher-baseline group, but the differences inside that group were smaller than the recording-to-recording spread. The existing ~78 mm spacing sits near that group, so I kept it.</p>
+  <p class="limit"><strong>Limitations.</strong> This was an informal single-subject characterization with n = 3 recordings per condition. In most conditions the baseline also fell across consecutive recordings, which I report as a limitation rather than correct for.</p>
+
+  <h2>Correcting the analysis</h2>
+  <p>My first analysis of this data reached stronger conclusions than the data supports. Going back to the raw recordings, I found four problems:</p>
+  <ul>
+    <li>consecutive samples within a recording were treated as independent observations, which hugely inflates the effective sample size;</li>
+    <li>one comparison had been computed on the wrong recordings;</li>
+    <li>the spacing analysis mixed trials inconsistently across conditions;</li>
+    <li>session and settling effects weren't accounted for.</li>
+  </ul>
+  <p>I rebuilt the analysis around the actual experimental unit: <strong>one recording is one replicate</strong>, giving n = 3 per condition. Each recording is summarized by its window mean, and conditions are compared descriptively, which suits n = 3.</p>
+  <ul>
+    <li><strong>The angle result survived.</strong></li>
+    <li><strong>The earlier claim of a unique optimum at 95 mm spacing did not.</strong> I replaced it with the grouped result above.</li>
+    <li><strong>I withdrew</strong> the original t-test comparison and all sample-level F, t and p statistics.</li>
+  </ul>
+  <p>The conclusion changed because the data didn't support the original one. The corrected report says less, and what it says holds up.</p>
+
+  <h2>From characterization to custom hardware</h2>
+  <p>The v2 layout uses perpendicular drive points about 20 mm from each sense point, with the existing 78.11 mm sense spacing. I chose 90° because the kit recordings were steadier within a recording at that angle. That is a design choice informed by the kit, not a result measured on v2.</p>
+
+  <figure class="portrait">
+    <a class="frame" href="../assets/img/bioz_v2_pcb_render_full.png"><img src="../assets/img/bioz_v2_pcb_render.png" width="900" height="1593" loading="lazy" alt="Top view of the v2 PCB layout: a central board with the MAX30001 and supporting parts, flexible serpentine electrode arms running up and down to pairs of circular electrode pads, a side electrode and a wireless-charging coil."></a>
+    <figcaption>v2 PCB layout, top view, rendered from the board design file. Fabricated, assembled and brought up; BioZ not yet tested on this board.<span class="zoom-hint">Select the figure to enlarge.</span></figcaption>
+  </figure>
+
+  <!-- PHOTO SLOT: assembled BioZ v2 board (board only, no body). Add the photo as
+       assets/img/bioz_v2_assembled.jpg and uncomment.
+  <figure>
+    <a class="frame" href="../assets/img/bioz_v2_assembled.jpg"><img src="../assets/img/bioz_v2_assembled.jpg" loading="lazy" alt="Assembled BioZ v2 board."></a>
+    <figcaption>v2 assembled and brought up (rails, SWD programming, MAX30001 SPI); ECG recorded. BioZ not yet tested.</figcaption>
+  </figure>
+  -->
+
+  <p><strong>Done on v2:</strong></p>
+  <ul>
+    <li>layout revisions and fabrication outputs;</li>
+    <li>fabrication, then assembly by me;</li>
+    <li>continuity, short and power-rail checks;</li>
+    <li>SWD programming and microcontroller communication;</li>
+    <li>MAX30001 SPI register access;</li>
+    <li><strong>ECG recorded on the board.</strong></li>
+  </ul>
+  <p class="limit"><strong>BioZ has not yet been tested on v2.</strong> The kit results characterize geometry. They don't show that BioZ works on my board; that is a separate, required step.</p>
+
+  <h2>What I learned</h2>
+  <p><strong>Integration is mostly about what you don't change.</strong> The parts were few. Keeping the ECG path, outline and electrodes intact around them was the work.</p>
+  <p><strong>Know your experimental unit.</strong> Thousands of samples from one recording are still one recording. Three recordings support descriptive comparisons, not sample-level statistics.</p>
+  <p><strong>A corrected result is more useful than a confident one.</strong> Dropping the "optimal spacing" claim made the report less impressive, but every conclusion left in it is supported.</p>
+
+  <section class="contrib" aria-labelledby="contrib-heading">
+    <h2 id="contrib-heading">My contribution</h2>
+    <h3>I owned</h3>
+    <ul>
+      <li>the BioZ integration: sense network, drive path and electrode sharing;</li>
+      <li>the schematic and PCB modifications: drive-electrode placement and routing, serpentine rerouting, power-path simplification, the Fusion Electronics port and the v1/v2 revisions;</li>
+      <li>fabrication preparation;</li>
+      <li>assembly and bring-up;</li>
+      <li>the evaluation-kit procedure and data collection;</li>
+      <li>the MATLAB analysis and the corrective re-analysis.</li>
+    </ul>
+    <h3>Existing</h3>
+    <p>The supervisor-designed ECG wearable (board architecture, power and charging hardware, MAX30001 ECG front end and outline) and its original ~78 mm sense spacing.</p>
+    <h3>Vendor</h3>
+    <p>The MAX30001 evaluation kit and application circuit.</p>
+  </section>
+
+  <nav class="pager" aria-label="Projects">
+    <a href="eda-front-end.html"><span>Previous project</span><strong>← Wearable EDA Analog Front End</strong></a>
+    <a href="current-source.html"><span>Next project</span><strong>Precision Bipolar Current Source →</strong></a>
+  </nav>
+
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <span>© 2026 Htet Htet Paing</span>
+    <a href="mailto:htet.htet.paing@vanderbilt.edu">htet.htet.paing@vanderbilt.edu</a>
+  </div>
+</footer>
+<script src="../assets/js/figure-zoom.js" defer></script>
+</body>
+</html>
